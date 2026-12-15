@@ -23,6 +23,20 @@ protected_paths:
   - "**/legacy/**"
   - "**/generated/**"
 
+# Crowdin owns every JSON file in this directory except en.json.
+# percentages.json is CI output, not a translation. The locales glob above
+# does not forbid en.json; rules/crowdin-owned-translations.mdc uses this block.
+translations:
+  owner: crowdin
+  directory: packages/excalidraw/locales
+  editable:
+    - en.json
+  generated:
+    - percentages.json
+
+# Workspace import edges are pack rules/module-boundaries.mdc, which matches
+# examples/excalidraw/README.md. The daily module-separation schedule scans that list.
+
 rules_dir: rules
 agents_dir: agents
 adrs_dir: adrs
