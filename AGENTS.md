@@ -18,3 +18,9 @@ Workflow for changing translations:
    - Uploads land as unapproved suggestions. A string with an approved translation keeps exporting the approved one, so changing an approved translation also needs an approval (Crowdin editor, or the API: add the translation, then `POST /approvals`).
 4. Sync back: `crowdin download -b master` in the same checkout. The output matches the integration's files byte for byte, so its next sync finds nothing to push.
 5. Check `git diff`: the edited files should match your edits exactly (a mismatch means Crowdin still exports another translation). Commit and push to `l10n_master`; CI recomputes `percentages.json`.
+
+# Shared standards
+
+This repo follows the platform shared standards pack through the root pointer [`standards-ref.yaml`](./standards-ref.yaml) (`pack_repo: https://github.com/tsahiduek/shared-standards-pack-sample`, `pack_ref: main`). Do not vendor or fork the pack into this repo. Personal bots load Rules from that pack checkout.
+
+The consumer binding is [`instance-config.yaml`](./instance-config.yaml), next to the pointer. `service_roots` are `excalidraw-app` and `packages/excalidraw`. `protected_paths` includes `packages/excalidraw/locales/**`. `en.json` is the editable locale source, other locale JSON is Crowdin, and `percentages.json` is CI output. Prefer `ExcalidrawError` for handled failures.
