@@ -99,6 +99,7 @@ import { getSyncableElements } from "../data/syncable";
 
 import { collabErrorIndicatorAtom } from "./CollabError";
 import Portal from "./Portal";
+import { requireRoomName, RoomNameRequiredError } from "./src/roomName";
 
 import type { SocketUpdateDataSource } from "../data";
 import type { SyncableExcalidrawElement } from "../data/syncable";
@@ -623,6 +624,19 @@ class Collab extends PureComponent<CollabProps, CollabState> {
       ({ roomId, roomKey } = existingRoomLinkData);
     } else {
       ({ roomId, roomKey } = await generateCollaborationLinkData());
+    }
+
+    try {
+      requireRoomName(roomId, "startCollaboration");
+    } catch (error) {
+      if (error instanceof RoomNameRequiredError) {
+        this.setErrorDialog(t("alerts.roomNameRequired"));
+        return null;
+      }
+      throw error;
+    }
+
+    if (!existingRoomLinkData) {
       window.history.pushState(
         {},
         APP_NAME,
