@@ -1,0 +1,39 @@
+# Shared Standards Pack — instance config
+# Consumer binding for this repo. Keep it at the monorepo root next to
+# standards-ref.yaml. Personal bots and standards-review use this file when
+# present; otherwise pack defaults apply. Treat it as a binding, not a runtime
+# service.
+#
+# Locales:
+# - packages/excalidraw/locales/en.json is the editable source.
+# - Other locale JSON is Crowdin-owned (see AGENTS.md).
+# - packages/excalidraw/locales/percentages.json is CI output. Do not hand-edit it.
+
+pack:
+  name: shared-standards-pack
+  version: 0.1.0
+
+# Roots agents should index first.
+service_roots:
+  - excalidraw-app
+  - packages/excalidraw
+
+protected_paths:
+  - "packages/excalidraw/locales/**"
+  - "**/legacy/**"
+  - "**/generated/**"
+
+rules_dir: rules
+agents_dir: agents
+adrs_dir: adrs
+
+# Preferred model for complex Cloud Agent work (triage, review, design).
+preferred_model_complex: grok-4.7
+
+# Logging / error helpers the logging Rule expects teams to prefer.
+# Excalidraw has no shared logger module yet. Handled errors use ExcalidrawError
+# (packages/excalidraw/errors.ts).
+conventions:
+  logger_module: src/logger.ts
+  error_wrap_symbol: ExcalidrawError
+  forbid_bare_console: true
