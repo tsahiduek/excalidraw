@@ -17,4 +17,33 @@ pack_ref: main
 # local_path: ../shared-standards-pack-sample
 
 # Optional human note for reviewers
-notes: Platform-owned shared standards pack (main-follow). Personal bots load Rules/AGENTS.md/agents from the pack, not from a consumer fork.
+notes: >
+  Excalidraw consumer pointer to the Shared Standards Pack on main.
+  There is no service logger: no logger module and no createLogger.
+  Application code logs with console.log, console.error, and console.warn.
+  excalidraw-app/sentry.ts initializes Sentry (captureException and
+  console.error capture); that is crash reporting, not the pack's
+  structured logger. There is no AppError. The generic handled error is
+  ExcalidrawError in packages/excalidraw/errors.ts (a message only, no
+  stable code). Other errors in that file: CanvasError, AbortError,
+  ImageSceneDataError, WorkerUrlNotDefinedError, WorkerInTheMainChunkError,
+  and RequestError. Elsewhere: InvalidFractionalIndexError
+  (packages/element/src/fractionalIndex.ts), GoogleFontError
+  (packages/excalidraw/fonts/google/index.ts), and UnknownFrameFormatError
+  (packages/excalidraw/collabMessageFormat.ts). There is no legacy/
+  directory and no generated/ directory. Generated build output the
+  protect-legacy-and-generated rule should treat as protected (gitignored;
+  produced by the build and absent from a fresh checkout):
+  excalidraw-app/build (Vite build.outDir), excalidraw-app/dist,
+  excalidraw-app/dev-dist, packages/*/dist (esbuild dist/dev and dist/prod;
+  tsc dist/types), packages/*/build, examples/*/build, examples/*/dist
+  (examples/with-nextjs distDir is build), packages/excalidraw/types, and
+  coverage. pnpm rm:build deletes the app, package, and example build/dist
+  trees. Committed generated files: packages/excalidraw/locales/percentages.json
+  (scripts/build-locales-coverage.js),
+  packages/excalidraw/fonts/google/catalog.json
+  (scripts/buildGoogleFontsCatalog.mjs),
+  packages/excalidraw/subset/woff2/woff2-wasm.ts, and
+  packages/excalidraw/subset/harfbuzz/harfbuzz-wasm.ts (scripts/buildWasm.js).
+  .eslintignore also lists public/workbox; that directory is not in the
+  tree and no in-repo script writes it.
